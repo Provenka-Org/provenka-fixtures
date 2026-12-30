@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Apture T03 history lab setup. Synthetic data only.
+# Provenka T03 history lab setup. Synthetic data only.
 # Candidate instructions are in README.md next to this file.
 #
 # Maintainer notes:
@@ -25,8 +25,8 @@ for b in t03/main t03/feature-prices t03/wip t03/lost; do
   fi
 done
 
-export GIT_AUTHOR_NAME="Apture Lab" GIT_AUTHOR_EMAIL="lab@example.invalid"
-export GIT_COMMITTER_NAME="Apture Lab" GIT_COMMITTER_EMAIL="lab@example.invalid"
+export GIT_AUTHOR_NAME="Provenka Lab" GIT_AUTHOR_EMAIL="lab@example.invalid"
+export GIT_COMMITTER_NAME="Provenka Lab" GIT_COMMITTER_EMAIL="lab@example.invalid"
 base_time=1767596400   # 5 January 2026 09:00 SAST
 
 blob() { printf '%s' "$1" | git hash-object -w --stdin; }
@@ -44,7 +44,7 @@ echo ok
 '
 lab_md='# T03 history lab
 
-Fictional cafe menu used by the Apture T03 Task. Prices are in ZAR cents.
+Fictional cafe menu used by the Provenka T03 Task. Prices are in ZAR cents.
 Run `sh check.sh` to validate menu.csv.
 '
 B_ATTR=$(blob '* text eol=lf
@@ -153,12 +153,12 @@ lost=$(commit "$(tree "$M6" "catering.csv	$CATERING")" "Add catering price list"
 # Self-check: the lab must match the reviewers' answer key exactly. Nothing has
 # been added to your branches yet, so a failure here leaves your repository as it was.
 expect() {
-  [ "$1" = "$2" ] || fail "self-check failed ($3). This script was modified or did not download correctly; download it again and rerun. If it still fails, contact Apture support with this message and the output of: git --version; git rev-parse --show-object-format"
+  [ "$1" = "$2" ] || fail "self-check failed ($3). This script was modified or did not download correctly; download it again and rerun. If it still fails, contact Provenka support with this message and the output of: git --version; git rev-parse --show-object-format"
 }
-expect "$c8" 012394ce496d44f3e984d737e71cf36e8b7791df "t03/main"
-expect "$f2" 37d49c3fbe46cc2fa614fc649f998ef32fab95e2 "t03/feature-prices"
-expect "$w" 57f36e16d3babbad7f7fb63ab4b505e3c1a83249 "t03/wip"
-expect "$lost" 658460369c722bb760a5fcf2d8300c3b6a97a105 "t03/lost"
+expect "$c8" c80985ab897e7b97338bce5b09950bee0b490e0f "t03/main"
+expect "$f2" 55bf69ce8391e2a768ee99e9e56b614bd19ffa75 "t03/feature-prices"
+expect "$w" 8a71731a0b08cc3f36283ccb6ffeec8a3e537be7 "t03/wip"
+expect "$lost" 95831f18ca1eb0c87cafaf008150b0c5d62cf126 "t03/lost"
 
 git update-ref refs/heads/t03/main "$c8" ''
 git update-ref refs/heads/t03/feature-prices "$f2" ''

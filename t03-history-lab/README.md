@@ -1,6 +1,6 @@
 # T03 history lab
 
-Setup script for the Apture Task **T03 — Repairing history**. The Task brief on Apture has the full instructions; this page only covers running the script.
+Setup script for the Provenka Task **T03 — Repairing history**. The Task brief on Provenka has the full instructions; this page only covers running the script.
 
 ## What it does
 
